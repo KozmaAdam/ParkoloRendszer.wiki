@@ -1,5 +1,3 @@
-# Felhasználói dokumentáció
-
 Ebben a rövid ismertetőben bemutatjuk, hogy kell megfelelően működtetni a parkoló rendszer modelljét.
 
 ### Új kártya felvétele
