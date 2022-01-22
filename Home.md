@@ -1,1 +1,1 @@
-Welcome to the ParkoloRendszer wiki!
+Parkoló rendszer dokumentáció.
