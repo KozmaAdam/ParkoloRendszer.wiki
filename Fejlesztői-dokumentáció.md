@@ -1,0 +1,30 @@
+# Fejlesztői dokumentáció
+
+> Hardware specifikáció
+
+* Arduino Uno
+* Ultrasonic Sensor HC-SR04
+* RFID-MFRC522
+* Tower Pro Micro Servo SG90
+* LCD Kijelző 16x2
+* 2 LED
+
+> Software specifikáció
+
+* Arduino IDE
+* Tinkercad - https://www.tinkercad.com/
+
+> Tervezési fázis
+
+A tervezési fázis során azt a cél tűztük ki, hogy egy pakroló rendszer beléptetőjét valósítjuk meg. A legelső lépésben ki kellett találnunk, hogy milyen eszközökkel szeretnénk megvalósítani a projektet. Az alap ötlet az volt, hogy egy RFID olvasóval végezzük az azonosítást, illetve mindenképpen szerettük volna, hogy ne csak LED-ek legyenek a visszejelzés formái, hanem egy LCD kijelzőn is követni lehessen a folyamatot. Ezenkívül az autók érkezésének az érzékelését egy ultrahangos senzor segítségével oldottuk meg. A sorompó nyitását és záródsát pedig egy micro szervómotor végzi.
+
+> Felmerülő problémák
+
+
+
+> Fejlesztett kódok részletezése
+
+
+
+> Képek a projektről
+
