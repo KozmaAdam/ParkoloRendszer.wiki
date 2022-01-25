@@ -1,4 +1,4 @@
-Ebben a rövid ismertetőben bemutatjuk, hogy kell megfelelően működtetni a parkoló rendszer modelljét.
+Ebben a rövid ismertetőben bemutatjuk, hogyan kell megfelelően működtetni a parkoló rendszer modelljét.
 
 >### A kapu használata
-Amikor a rendszer érzékeli, hogy egy jármű megközelítette a sorompót a kijelzőn a "Kérem a kártyát" felirat lesz látható. Ha olyan kártyát érintünk az olvasóhoz, ami regisztrálva van a rendszerben akkor a kijelzőn a "Kártya elfogadva" jelenik meg, a zöld lámpa felvillan, a sorompó kinyílik, és addig nyitva marad, amíg a jármű ki nem ért a távolságérzékelő hatásköréből. Amikor olyan kártyát érintünk az olvasóhoz, ami még nincs regisztrálva a rendszerbe akkor a piros lámpa felvillan, a kijelzőn a "Kártya elutasítva!" felirat lesz látható és a sorompó csukva marad.
+Amikor a rendszer érzékeli, hogy egy jármű megközelítette a sorompót, a kijelzőn a "Kérem a kártyát" felirat lesz látható. Ha olyan kártyát érintünk az olvasóhoz, ami regisztrálva van a rendszerben akkor a kijelzőn a "Kártya elfogadva" felirat jelenik meg, a zöld lámpa felvillan, a sorompó kinyílik, és 5 másodpercig nyitva is marad. Amikor olyan kártyát érintünk az olvasóhoz, ami még nincs regisztrálva a rendszerben akkor a piros lámpa felvillan, a kijelzőn a "Kártya elutasítva!" felirat lesz látható és a sorompó csukva marad.
