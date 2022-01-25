@@ -16,15 +16,35 @@
 
 > Tervezési fázis
 
-A tervezési fázis során azt a célt tűztük ki, hogy egy parkoló rendszer beléptetőjét valósítjuk meg. A legelső lépésben ki kellett találnunk, hogy milyen eszközökkel szeretnénk megvalósítani a projektet. Az alap ötlet az volt, hogy egy RFID olvasóval végezzük az azonosítást, illetve mindenképpen szerettük volna, hogy ne csak LED-ek legyenek a visszajelzés formái, hanem egy LCD kijelzőn is követni lehessen a folyamatot. Ezenkívül az autók érkezésének az érzékelését egy ultrahangos szenzor segítségével oldottuk meg. A sorompó nyitását és záródását pedig egy micro szervómotor végzi.
+A tervezési fázis során azt a cél tűztük ki, hogy egy pakroló rendszer beléptetőjét valósítjuk meg. A legelső lépésben ki kellett találnunk, hogy milyen eszközökkel szeretnénk megvalósítani a projektet. Az alap ötlet az volt, hogy egy RFID olvasóval végezzük az azonosítást, illetve mindenképpen szerettük volna, hogy ne csak LED-ek legyenek a visszejelzés formái, hanem egy LCD kijelzőn is követni lehessen a folyamatot. Ezenkívül az autók érkezésének az érzékelését egy ultrahangos senzor segítségével oldottuk meg. A sorompó nyitását és záródsát pedig egy micro szervómotor végzi.
 
 > Felmerülő problémák
 
-
+A projekt készítése során többször is előfordult az a probléma, hogy a szervó motor ismeretlen okok miatt jelet kap és 0 pozícióra akar állni, attól függetlenül, hogy már abban van.
+Az LCD kijelző használata során előfordult olyan eset amikor egy írási művelet után beakadt egy ciklus és a kijelzőn memóriaszemét jelent meg.
+Az ultrahangos szenzor a fejlesztés során egyes esetekben egyáltalán nem mért távolságot. Ezt többszöri újraindítás segítségével tudtuk csak kiküszöbölni.
+Az RFID olvasó néhány esetben nehezen olvassa be a kulcstartót.
 
 > Fejlesztett kódok részletezése
 
+Fejfájlok include-ok:
 
+#include <MFRC522.h> -> <br/>
+#include <MFRC522Extended.h> <br/>
+#include "SPI.h" <br/>
+#include <Servo.h> <br/>
+#include <Wire.h> <br/>
+#include <LiquidCrystal_I2C.h> <br/>
+#include <NewPing.h> <br/>
+
+A kód
 
 > Képek a projektről
 
+![Above](https://github.com/KozmaAdam/ParkoloRendszer/blob/main/wiki_images/Above.jpg)
+
+![Insert Card](https://github.com/KozmaAdam/ParkoloRendszer/blob/main/wiki_images/Insert_card.jpg)
+
+![Access Denied](https://github.com/KozmaAdam/ParkoloRendszer/blob/main/wiki_images/Acces_denied.jpg)
+
+![Access granted](https://github.com/KozmaAdam/ParkoloRendszer/blob/main/wiki_images/Acces_granted.jpg)
