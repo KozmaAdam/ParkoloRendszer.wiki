@@ -90,13 +90,13 @@ void setup() { <br/>
 ```
 void loop() {
   lcd.clear();
-  if (sonar.ping_cm() < 20 && sonar.ping_cm() > 0)
+  if (sonar.ping_cm() < 20 && sonar.ping_cm() > 0) // A kód csak akkor fut le ha a szenzor 20 cm távolságon belül érzékel
   {
     lcd.clear();
     lcd.print("Kerem a kartyat");
     delay(500);
 
-    if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial())
+    if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) // Ha nincs az RFID olvasóhoz érintve kártya akkor újraindul a loop.
     {
       return;
     }
@@ -104,18 +104,19 @@ void loop() {
     String strID = "";
     for (byte i = 0; i < 4; i++) {
       strID +=
-        (rfid.uid.uidByte[i] < 0x10 ? "0" : "") +
-        String(rfid.uid.uidByte[i], HEX) +
-        (i != 3 ? ":" : "");
+        (rfid.uid.uidByte[i] < 0x10 ? "0" : "") + // Az strID string-be ha a tag i-edik eleme nagyobb 16 akkor lecseréljük 0-ra.
+        String(rfid.uid.uidByte[i], HEX) + // majd itt átváltjuk hexadecimális számmá
+        (i != 3 ? ":" : ""); // minden 3. karakter helyére  :-ot írunk.
     }
     strID.toUpperCase();
     delay(500);
    
     if (strID.indexOf(regiszteredCard) >= 0)
     {
+      // Ha a beolvasott kártya benne van az strID-ba akkor engedélyezzük a belépést
+      // az LCD-re kiírjuk a szöveget, elforgatjuk 90°-kal a szervót felkapcsoljuk a LED-et majd 5 másodperc után vissza állítjuk az állapotukat.
       lcd.clear();
-      lcd.print("Kartya elfogadva");
-      Serial.println("**Authorised acces**");
+      lcd.print("Kartya elfogadva"); 
       digitalWrite(green_led, HIGH);
       myservo.write(90);
       delay(5000);
@@ -124,8 +125,8 @@ void loop() {
     }
     else
     {
-      Serial.println("**Acces denied**");
-
+      // Ha a beolvasott kártya nincs benne az strID-ba akkor elutasítjuk a belépést
+      // a piros ledet felkapcsoljuk 5 másodpercig és az LCD-re kiírjuk a szöveget
       lcd.clear();
       lcd.print("Kartya elutasitva");
       digitalWrite(red_led, HIGH);
