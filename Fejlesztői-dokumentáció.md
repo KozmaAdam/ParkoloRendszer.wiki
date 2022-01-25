@@ -27,7 +27,7 @@ Az RFID olvasó néhány esetben nehezen olvassa be a kulcstartót.
 
 ## Fejlesztett kódok részletezése
 
-> Fejfájlok include-ok:
+> Fejfájlok include-ok
 
 #include <MFRC522.h> -> <br/>
 #include <MFRC522Extended.h> <br/>
@@ -37,8 +37,9 @@ Az RFID olvasó néhány esetben nehezen olvassa be a kulcstartót.
 #include <LiquidCrystal_I2C.h> <br/>
 #include <NewPing.h> <br/>
 
-> Változók és konstansok definiálása:
+> Változók és konstansok definiálása
 
+```
 #define SS_PIN 10 <br/>
 #define RST_PIN 9
 
@@ -50,6 +51,90 @@ int echoPin = 8; <br/>
 int maxDistance = 20;
 
 const String regiszteredCard = "73:5F:AA:09";
+```
+
+> Osztályok példányosítása
+
+```
+NewPing sonar(trigPin, echoPin, maxDistance);
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+MFRC522 rfid(SS_PIN, RST_PIN);
+
+Servo myservo;
+```
+
+> Setup metódus
+
+```
+void setup() { <br/>
+  Serial.begin(9600); <br/>
+  SPI.begin();
+  
+  lcd.begin(); <br/>
+  lcd.backlight();
+  
+  rfid.PCD_Init();
+  
+  pinMode(green_led, OUTPUT); <br/>
+  pinMode(red_led, OUTPUT);
+  
+  myservo.attach(6); <br/>
+  myservo.write(0); <br/>
+}
+```
+
+> Loop metódus
+
+```
+void loop() {
+  lcd.clear();
+  if (sonar.ping_cm() < 20 && sonar.ping_cm() > 0)
+  {
+    lcd.clear();
+    lcd.print("Kerem a kartyat");
+    delay(500);
+
+    if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial())
+    {
+      return;
+    }
+  
+    String strID = "";
+    for (byte i = 0; i < 4; i++) {
+      strID +=
+        (rfid.uid.uidByte[i] < 0x10 ? "0" : "") +
+        String(rfid.uid.uidByte[i], HEX) +
+        (i != 3 ? ":" : "");
+    }
+    strID.toUpperCase();
+    delay(500);
+   
+    if (strID.indexOf(regiszteredCard) >= 0)
+    {
+      lcd.clear();
+      lcd.print("Kartya elfogadva");
+      Serial.println("**Authorised acces**");
+      digitalWrite(green_led, HIGH);
+      myservo.write(90);
+      delay(5000);
+      digitalWrite(green_led, LOW);
+      myservo.write(0);
+    }
+    else
+    {
+      Serial.println("**Acces denied**");
+
+      lcd.clear();
+      lcd.print("Kartya elutasitva");
+      digitalWrite(red_led, HIGH);
+      delay(5000);
+      digitalWrite(red_led, LOW);
+    }
+  } 
+}
+```
 
 ## Képek a projektről
 
