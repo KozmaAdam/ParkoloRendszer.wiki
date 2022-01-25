@@ -16,7 +16,7 @@
 
 > Tervezési fázis
 
-A tervezési fázis során azt a cél tűztük ki, hogy egy pakroló rendszer beléptetőjét valósítjuk meg. A legelső lépésben ki kellett találnunk, hogy milyen eszközökkel szeretnénk megvalósítani a projektet. Az alap ötlet az volt, hogy egy RFID olvasóval végezzük az azonosítást, illetve mindenképpen szerettük volna, hogy ne csak LED-ek legyenek a visszejelzés formái, hanem egy LCD kijelzőn is követni lehessen a folyamatot. Ezenkívül az autók érkezésének az érzékelését egy ultrahangos senzor segítségével oldottuk meg. A sorompó nyitását és záródsát pedig egy micro szervómotor végzi.
+A tervezési fázis során azt a célt tűztük ki, hogy egy parkoló rendszer beléptetőjét valósítjuk meg. A legelső lépésben ki kellett találnunk, hogy milyen eszközökkel szeretnénk megvalósítani a projektet. Az alap ötlet az volt, hogy egy RFID olvasóval végezzük az azonosítást, illetve mindenképpen szerettük volna, hogy ne csak LED-ek legyenek a visszajelzés formái, hanem egy LCD kijelzőn is követni lehessen a folyamatot. Ezenkívül az autók érkezésének az érzékelését egy ultrahangos szenzor segítségével oldottuk meg. A sorompó nyitását és záródását pedig egy micro szervómotor végzi.
 
 > Felmerülő problémák
 
