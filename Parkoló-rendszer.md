@@ -1,1 +1,0 @@
-Parkoló rendszer dokumentáció.
